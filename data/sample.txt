@@ -1,0 +1,19 @@
+RAG (Retrieval-Augmented Generation) is a technique that combines information retrieval with language model generation.
+
+In a RAG system, documents are first split into multiple chunks, which are then converted into vectors using an embedding model. These vectors are stored in a vector database, such as FAISS.
+
+When a user submits a query, the system converts the query into a vector and retrieves the most relevant content from the database (Top-K retrieval). The retrieved content is then combined with the query and passed to a language model (LLM) to generate the final answer.
+
+From a system architecture perspective, a typical RAG pipeline can be divided into two main parts: the offline indexing flow and the online query flow.
+
+In the offline stage, documents go through ingestion, cleaning, and chunking. Each chunk is embedded into a dense vector using an embedding model, and then stored in a vector database (e.g., FAISS, Milvus, or Pinecone). This stage is usually batch-processed and updated periodically.
+
+In the online stage, the user query is first embedded using the same embedding model. The system then performs similarity search in the vector database to retrieve Top-K relevant chunks. In more advanced systems, a reranking model may be used to reorder the retrieved results for better relevance before sending them to the LLM.
+
+The final step is prompt construction, where the retrieved context is combined with the user query and formatted into a structured prompt. This prompt is then passed to the LLM to generate the final response. Some systems also include guardrails, citation formatting, or context compression to improve quality and reduce noise.
+
+One of the main advantages of RAG is that it allows language models to leverage external knowledge without requiring retraining. It can also improve the accuracy and controllability of responses.
+
+However, RAG also comes with challenges. For example, the choice of chunk size can significantly impact retrieval performance, and the quality of the embedding model directly affects search accuracy. In addition, retrieval latency and context window limits can become bottlenecks in large-scale systems.
+
+In practical applications, RAG is commonly used in enterprise knowledge bases, customer support systems, internal document search tools, and AI assistants that need up-to-date or domain-specific information.

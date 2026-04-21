@@ -1,0 +1,14 @@
+Q: What is the difference between RAG and fine-tuning?
+A: RAG retrieves external data to assist in generating answers, whereas fine-tuning directly updates the model’s parameters.
+
+Q: Why use embeddings?
+A: Embeddings convert text into vector representations, which are used for semantic search.
+
+Q: What is Top-K retrieval in RAG?
+A: Top-K retrieval refers to selecting the K most similar chunks from a vector database based on similarity scores between the query vector and document vectors.
+
+Q: What is chunking and why is it important?
+A: Chunking is the process of splitting large documents into smaller pieces. It is important because it affects retrieval accuracy and ensures the model can handle context within token limits.
+
+Q: What is the role of a vector database in RAG?
+A: A vector database stores embeddings and enables fast similarity search, allowing the system to efficiently retrieve relevant information based on user queries.
