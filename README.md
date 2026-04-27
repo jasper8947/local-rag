@@ -54,3 +54,6 @@ pip install -r requirements.txt
 ```bash
 python app/main.py
 ```
+
+### Documentation
+- [experiment](experiment.md)
